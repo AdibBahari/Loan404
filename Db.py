@@ -58,7 +58,7 @@ def add_or_update_user(user_id, username, first_name, last_name):
 
 def save_application(user_id, loan_type, data_dict, registration_fee):
     """ذخیره اپلیکیشن جدید و برگشت app_id"""
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc)
     data_json = json.dumps(data_dict, ensure_ascii=False)
     cur.execute(
         "INSERT INTO applications (user_id, status, loan_type, data, registration_fee, receipt_submitted_at) VALUES (?, ?, ?, ?, ?, ?)",
@@ -93,7 +93,7 @@ def set_application_status(app_id, status, tracking_code=None):
 
 def get_expired_awaiting(hours):
     """گرفتن اپلیکیشن‌هایی که در وضعیت awaiting_confirmation مانده و منقضی شده‌اند"""
-    cutoff = datetime.utcnow() - timedelta(hours=hours)
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=hours)
     cur.execute(
         "SELECT id FROM applications WHERE status='awaiting_confirmation' AND receipt_submitted_at <= ?",
         (cutoff,)
