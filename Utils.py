@@ -16,7 +16,7 @@ CHILD_BASE_TOMAN = 440000000             # مثال: 44 میلیون تومان 
 def calc_age(birthdate_str: str) -> int:
     try:
         b = datetime.strptime(birthdate_str, "%Y-%m-%d")
-        today = datetime.utcnow()
+        today = datetime.now(timezone.utc)
         age = today.year - b.year - ((today.month, today.day) < (b.month, b.day))
         return age
     except:
